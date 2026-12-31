@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ימי הורים</title>
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3f6478;--soft:#5f7c8b;--wash:#e6eff3;--paper:#fdfcf9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Open Sans",Arial,sans-serif}
+.pen{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#hand)}
+.pen .w{fill:var(--wash);stroke:none}
+header{padding:18px 16px 4px;text-align:center}
+#scene{width:min(100%,430px);height:auto;display:block;margin:0 auto}
+h1,h2,h3{font-family:"Gveret Levin","Open Sans",cursive;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(2.3rem,10vw,3.4rem)}
+header p{max-width:460px;margin:8px auto 0}
+.place{font-weight:600}
+main{max-width:600px;margin:0 auto;padding:4px 20px 60px}
+h2{font-size:2rem;margin:26px 0 6px}
+.day{margin-top:34px;display:grid;grid-template-columns:74px 1fr;column-gap:14px}
+.day svg{width:74px;height:74px}
+.day .hint{font-weight:600}#soon{margin:6px 0 0}
+.day h3{font-size:1.75rem;align-self:center}
+.day .note{display:block;font:400 .93rem/1.4 "Open Sans",Arial,sans-serif;margin-top:4px}
+.dt{font:600 1.35rem "Open Sans",Arial,sans-serif}
+.slots{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;margin-top:6px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
+.slot{position:relative;min-height:58px;padding:4px 0;font-size:1.18rem;font-weight:600;line-height:1.2}
+.slot small{display:block;font-weight:400;font-size:.8rem}
+.slot svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.slot:disabled{cursor:default;color:var(--soft);font-weight:400}
+.slot:disabled svg{opacity:.5}
+.slot[aria-pressed=true] path{stroke-width:2.6;fill:var(--wash)}
+.slot[aria-pressed=true] svg{z-index:-1}
+.slot{z-index:0}
+.panel{margin-top:40px}
+.panel h2{margin-top:0}
+label{display:block;font-weight:600;margin:20px 0 0}
+label i{font-style:normal;font-weight:400}
+input,textarea{width:100%;font:inherit;padding:8px 2px;border:0;border-bottom:2px solid var(--ink);border-radius:0 0 60% 40%/0 0 5px 7px;background:transparent;color:#24404f}
+textarea{min-height:76px;resize:vertical}
+#phone,#code{direction:ltr;text-align:right}
+.go,.alt{display:block;position:relative;font-family:"Gveret Levin","Open Sans",cursive;min-height:56px;padding:8px 6px;margin-top:20px}
+.go{font-size:2rem}
+.alt{font-size:1.5rem;margin-top:6px;min-height:48px}
+.go::after,.alt::after{content:"";position:absolute;right:0;left:0;bottom:5px;height:9px;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6C35 1 60 9 98 5S165 2 198 6' fill='none' stroke='%233f6478' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+button:disabled{opacity:1}
+.go:disabled,.alt:disabled{opacity:.5}
+.msg{min-height:1.6em;margin:10px 0 0;font-weight:600}
+.big{font-size:1.25rem;font-weight:600;margin:6px 0}
+.code{display:block;direction:ltr;text-align:right;font-size:2.3rem;font-weight:600;letter-spacing:.16em;margin:2px 0}
+#how{margin-top:18px}#how ol{margin:6px 0 14px;padding:0 1.5em 0 0;font-size:1.12rem;font-weight:600}#how li{padding:3px 4px 3px 0}#how p{margin:4px 0}
+.top{margin:14px auto 0;font-size:1.65rem}
+footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sans",cursive;font-size:1.5rem}
+@media (prefers-reduced-motion:no-preference){
+ #scene .d{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s ease-out forwards}
+ #scene .d2{animation-delay:.5s}#scene .d3{animation-delay:1s}
+ @keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+  <svg id="scene" class="pen" viewBox="0 0 400 214" aria-hidden="true">
+<path class="w" d="M64 190C40 120 96 70 168 84S300 44 344 104s2 84-20 88z"/>
+<path class="d d1" pathLength="1" d="M289 92c-13-3-15-19-4-24-3-13 11-20 20-13 7-10 24-7 25 4 12 1 16 15 7 22 7 9-1 21-11 19"/><path class="d d1" pathLength="1" d="M294 72c-5 22 3 38 17 38s22-15 18-38c-10 2-17-1-21-8-3 5-8 8-14 8"/><path class="d d1" pathLength="1" d="M297 83a6 6 0 1 0 12 0a6 6 0 1 0-12 0M314 83a6 6 0 1 0 12 0a6 6 0 1 0-12 0M309 82c2-2 4-2 5 0"/><path class="d d1" pathLength="1" d="M304 97c4 5 11 5 15-1"/><path class="d d1" pathLength="1" d="M306 109c0 5-2 8-8 10-20 6-27 24-29 50M318 109c0 5 3 8 9 10 21 6 27 26 28 51"/><path class="d d1" pathLength="1" d="M298 119c6 10 22 10 29 0"/><path class="d d1" pathLength="1" d="M284 146c-10 8-24 8-36 3-5-2-9 2-5 5 10 8 30 12 46 4"/><path class="d d2" pathLength="1" d="M176 84c-6-8 0-22 10-22-1-9 12-13 17-6 9-6 20 2 17 11 8 4 7 14 2 19"/><path class="d d2" pathLength="1" d="M179 80c-3 21 6 34 20 34s23-13 21-33c-7 0-11-4-12-9-6 7-17 9-29 8"/><path class="d d2" pathLength="1" d="M190 90v3M208 90v3M193 102c4 4 9 4 13 0"/><path class="d d2" pathLength="1" d="M191 112c-3 7-13 8-21 13-11 7-14 24-15 44M209 112c3 7 13 8 21 13 10 7 14 22 16 42"/><path class="d d2" pathLength="1" d="M184 118c4 12 28 12 32 0M195 127v15M205 127v13"/><path class="d d3" pathLength="1" d="M72 82c-4-19 9-31 25-30s26 13 21 31"/><path class="d d3" pathLength="1" d="M73 80c-3 24 7 38 22 38s25-14 23-37c-4-3-6-8-6-13-11 6-28 5-34 1-1 5-2 9-5 11"/><path class="d d3" pathLength="1" d="M85 87v3M104 87v3M94 88c-2 5-2 7 2 8"/><path class="d d3" pathLength="1" d="M77 97c5 5 9 3 12 5 4-3 10-3 14 0 4-2 8 0 13-5M91 107c3 3 8 3 11 0"/><path class="d d3" pathLength="1" d="M84 115c-1 6-6 8-14 11-20 7-25 24-26 44M107 115c1 6 6 8 14 11 16 6 21 22 23 43"/><path class="d d3" pathLength="1" d="M88 119l8 10 9-10"/><path class="d d3" pathLength="1" d="M14 171c90-5 270 4 374-2M42 172l-6 34M362 171l7 34"/><path class="d d3" pathLength="1" d="M128 151c0 8 1 14 4 17h17c3-4 4-10 4-17zM153 154c9-2 10 10-1 10M136 145c-4-5 4-7 0-13M145 145c-4-5 4-7 0-13"/><path class="d d3" pathLength="1" d="M336 150c0 8 2 14 4 18h16c3-5 4-11 4-18zM348 149c-1-13 1-22 0-32M348 136c-12 1-17-6-16-14 10 0 16 5 16 14M348 128c1-11 8-15 17-14 0 10-7 15-17 14"/><path class="d d3" pathLength="1" d="M226 18c-20 0-32 7-31 17 1 9 11 14 25 14l-3 10 14-11c15-2 25-7 24-16-1-9-12-14-29-14"/><path class="d d3" pathLength="1" d="M225 41c-9-6-11-11-7-14 4-2 7 1 7 4 1-4 5-6 8-3 4 4 0 9-8 13"/><path class="d d3" pathLength="1" d="M134 28c-18-1-27 6-26 14 1 6 6 9 12 11l-4 9 15-8c13 0 22-5 21-13-1-8-8-12-18-13M119 40c4-3 6 3 10 0s6 3 11-1"/></svg>
+  <h1 id="title">ימי הורים</h1>
+  <button type="button" class="alt top" id="openMine">כבר נרשמתי, לביטול או החלפה</button>
+</header>
+<main>
+  <section class="panel" id="lookup" hidden>
+    <h2>ביטול או החלפה</h2>
+    <label for="code">הקוד שהופיע אחרי ההרשמה</label><input id="code" maxlength="6" autocomplete="off" autocapitalize="characters">
+    <button type="button" class="alt" id="find">הצגת ההרשמה שלי</button>
+    <p class="msg" id="findMsg" role="alert"></p>
+  </section>
+
+  <p id="load" role="status">הלוח בטעינה...</p>
+  <p class="msg" id="topmsg" role="alert"></p>
+
+  <section class="panel" id="done" tabindex="-1" hidden>
+    <h2 id="doneTitle"></h2>
+    <p class="big" id="doneWhen"></p>
+    <p id="donePlace"></p>
+    <div id="codeBox">הקוד האישי שלכם, להחלפה או לביטול. כדאי לצלם את המסך:<b class="code" id="doneCode"></b></div>
+    <button type="button" class="alt" id="moveBtn">החלפת שעה</button>
+    <button type="button" class="alt red" id="cancelBtn">ביטול ההרשמה</button>
+    <p class="msg" id="doneMsg" role="alert"></p>
+  </section>
+
+  <section id="how">
+    <p id="intro" hidden></p>
+    <h2>איך נרשמים?</h2>
+    <ol>
+      <li>בוחרים יום ושעה פנויה</li>
+      <li>ממלאים שם וטלפון</li>
+      <li>מצלמים את הקוד שמופיע בסוף</li>
+    </ol>
+    <p>הקוד נחוץ רק לביטול או להחלפה של השעה.</p>
+    <p><b>טעיתם?</b> אפשר לבטל או להחליף שעה בכל רגע.</p>
+    <p>כל מפגש נמשך רבע שעה.</p>
+    <p>הורים אחרים רואים רק "תפוס", בלי שמות.</p>
+    <p class="place" id="place"></p>
+  </section>
+
+  <section id="board" hidden>
+    <h2 id="boardTitle">בחירת שעה</h2>
+    <p id="soon" hidden></p>
+    <div id="days"></div>
+  </section>
+
+  <section class="panel" id="form" hidden>
+    <h2>פרטים להרשמה</h2>
+    <p class="big" id="picked"></p>
+    <div id="fields">
+      <label for="student">שם התלמיד או התלמידה</label><input id="student" maxlength="60" autocomplete="off">
+      <label for="parent">שם ההורה</label><input id="parent" maxlength="60" autocomplete="name">
+      <label for="phone">טלפון</label><input id="phone" type="tel" maxlength="16" autocomplete="tel">
+      <label for="topic">נושא שחשוב לכם לדבר עליו, אם יש</label><textarea id="topic" maxlength="600"></textarea>
+    </div>
+    <button type="button" class="go" id="send">שליחת ההרשמה</button>
+    <p class="msg" id="formMsg" role="alert"></p>
+  </section>
+</main>
+<footer id="sign"></footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, days=[], info={}, slot=null, mine=null, moving=false, sure=false, busy=false, ready=false, rid='';
+  var ART=["M8 67c10-1 22 0 34-1M13 66C12 46 12 27 13 8c9-1 18-1 27 0 1 19 1 38 0 58M13 8l17 7c1 16 1 34 0 51l-17 .5M25 41v3M55 14c-7 0-12 4-12 10 0 4 2 7 6 8l-1 7 7-6c8 0 14-3 14-9S63 14 55 14zM51 23h.6M56 23h.6M61 23h.6", "M8 18c14-1 28-1 42 0 1 9 1 13 1 17M8 18c-1 15-1 28 0 41 9 1 18 1 27 0M8 29c14-1 28-1 42 0M18 12v10M40 12v10M17 38h4M27 38h4M17 48h4M54 38c-9 0-15 4-15 11 0 5 3 8 7 10l-1 8 8-7c9 1 16-4 16-11S63 38 54 38zM47 49l5 5 9-10", "M31 7C16 7 6 14 6 24c0 6 4 11 10 14l-3 10 12-7c15 2 31-4 31-17C56 13 45 7 31 7zM20 24h.6M31 24h.6M42 24h.6M61 32c5 3 7 7 7 12 0 5-3 9-7 12l2 10-11-7c-9 1-17-1-21-7", "M9 30c-1-4 4-5 5-1l4 19h15M9 30l5 19c1 3 3 3 6 3h12c3 0 3-4 1-4M15 52l-3 17M31 52l2 17M65 30c1-4-4-5-5-1l-4 19H41M65 30l-5 19c-1 3-3 3-6 3H42c-3 0-3-4-1-4M59 52l3 17M43 52l-2 17M37 6c-10 0-16 4-16 10 0 5 4 8 9 9l-1 7 8-6c10 0 17-4 17-10S48 6 37 6zM31 16h.6M37 16h.6M43 16h.6", "M12 36c0 11 2 18 6 22h12c4-4 6-11 6-22zM12 41c-8-2-9 11 2 11M40 36c0 11 2 18 6 22h12c4-4 6-11 6-22zM64 41c8-2 9 11-2 11M20 29c-4-5 4-8 0-14M29 29c-4-5 4-8 0-14M47 29c-4-5 4-8 0-14M56 29c-4-5 4-8 0-14M6 65c21 2 43 2 64 0", "M4 22l11-3 7 27-11 4M70 22l-11-3-7 27 11 4M17 24c7 2 13 1 19-1 8-2 15 0 22 1M36 23c-5 4-8 8-9 13 4 2 8 0 11-4 6 2 11 7 16 13M21 43c5 3 9 8 14 12 3 2 6-1 4-4M39 51c4 3 7 0 5-4M44 47c4 3 7 0 5-4M49 43c2 2 4 2 5 2M30 48l5 5", "M10 44c0-6 4-10 10-10s10 4 10 10-4 11-10 11-10-5-10-11zM44 44c0-6 4-10 10-10s10 4 10 10-4 11-10 11-10-5-10-11zM5 70c1-8 7-12 15-12s13 4 15 12M39 70c1-8 7-12 15-12s13 4 15 12M17 43v1.500M23 43v1.500M51 43v1.500M57 43v1.500M16 48c2 3 6 3 8 0M50 48c2 3 6 3 8 0M37 5c-11 0-18 4-18 10 0 5 5 8 10 9l1 6 7-6c11 0 18-4 18-9S48 5 37 5zM30 15h.6M37 15h.6M44 15h.6", "M27 6C14 6 5 13 5 23c0 6 3 10 8 13l-2 10 11-7c14 2 27-4 27-16C49 12 40 6 27 6zM22 18c0-7 11-7 11 0 0 5-6 4-6 9M27 32v.6M53 30c10 1 16 6 16 14 0 5-3 9-7 11l2 11-11-8c-13 1-22-3-24-11M41 46l6 6 11-13", "M37 8C19 8 7 16 7 30c0 9 5 15 13 18l-3 15 16-12c20 1 34-7 34-21C67 16 55 8 37 8zM27 24v4M47 24v4M25 34c5 9 19 9 24 0"], NS='http://www.w3.org/2000/svg';
+  var RINGS=['M50 5C16 3 3 16 5 31s24 25 48 23 44-12 42-28S76 4 42 8','M58 6C24 0 2 14 4 32s30 24 52 22 42-14 39-29S70 3 36 8','M44 5C14 7 2 20 6 34s28 21 50 20 42-13 40-28S72 2 50 6'];
+  var SCRIB=['M12 22C40 14 66 12 88 16 60 20 34 24 14 32 42 26 68 24 90 27 64 32 40 34 18 40','M14 18C44 20 70 14 86 18 58 24 32 26 12 30 40 30 70 24 90 30 66 34 36 36 20 41'];
+  function pen(d,box){
+    var s=document.createElementNS(NS,'svg'); s.setAttribute('class','pen'); s.setAttribute('viewBox',box); s.setAttribute('aria-hidden','true');
+    var p=document.createElementNS(NS,'path'); p.setAttribute('d',d); s.appendChild(p);
+    if(box==='0 0 100 60'){s.setAttribute('preserveAspectRatio','none');p.setAttribute('vector-effect','non-scaling-stroke')}
+    return s;
+  }
+  function txt(i,t){$(i).textContent=t||''}
+  function show(i,v){$(i).hidden=!v}
+  var API='https://script.google.com/macros/s/AKfycby0AnIOG_3P-mqalPfFt_Mls2timIX30-pbgZflTIYPDCxuZcGvHtyyo_eyjdjDHG_zOg/exec';
+  var inside=!!(window.google&&google.script&&google.script.run);
+  function once(name,args){
+    if(inside)return new Promise(function(y,n){var g=google.script.run.withSuccessHandler(y).withFailureHandler(n);g[name].apply(g,args)});
+    var c=new AbortController(),t=setTimeout(function(){c.abort()},30000);
+    return fetch(API,{method:'POST',body:JSON.stringify({f:name,a:args}),credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:c.signal})
+      .then(function(r){return r.json()}).then(function(x){clearTimeout(t);return x},function(e){clearTimeout(t);throw e});
+  }
+  // רק פעולות שאפשר לחזור עליהן בלי נזק נשלחות שוב
+  function send(name,args,left){
+    return once(name,args).catch(function(e){if(!left)throw e;
+      return new Promise(function(k){setTimeout(k,1200)}).then(function(){return send(name,args,left-1)})});
+  }
+  function call(name,args,ok,bad){
+    if(busy)return; busy=true; lock(true);
+    function end(){busy=false;lock(false)}
+    send(name,args,name==='moveMine'||name==='cancelMine'?0:2).then(function(x){
+      end(); if(x&&x.days)days=x.days;
+      if(x&&x.success)ok(x); else bad((x&&x.error)||'משהו השתבש. כדאי לנסות שוב.');
+    },function(){end();bad(name==='moveMine'||name==='cancelMine'?'החיבור נקטע. כדאי לפתוח את הדף מחדש ולבדוק עם הקוד אם הפעולה נקלטה.':'אין חיבור כרגע. כדאי לנסות שוב.')});
+  }
+  // רענון שקט של הלוח. לא נוגע במה שכבר כתוב בטופס
+  function refresh(){
+    if(busy||!ready||document.hidden)return;
+    once('getBoard',[]).then(function(x){
+      if(busy||!x||!x.success)return;
+      var was=JSON.stringify([days,info]); days=x.days; info=x.info; if(JSON.stringify([days,info])===was)return;
+      head();
+      if(slot&&!isFree(slot)){slot=null;txt('picked','');txt('formMsg','השעה שבחרתם נתפסה בינתיים. אפשר לבחור שעה אחרת, מה שכתבתם נשמר.')}
+      show('board',info.open&&(!mine||moving)); draw();
+    },function(){});
+  }
+  function isFree(id){return days.some(function(d){return d.slots.some(function(x){return x.id===id&&x.free})})}
+  function head(){
+    txt('title',info.title); document.title=info.title; txt('intro',info.intro); show('intro',!!info.intro); txt('place',info.place); txt('sign',info.sign);
+    txt('topmsg',info.open?'':'ההרשמה סגורה כרגע.');
+  }
+  function lock(v){['send','find','moveBtn','cancelBtn'].forEach(function(i){$(i).disabled=v})}
+  function when(d,date,time){return 'יום '+d+', '+date.slice(0,5).replace(/^0/,'').replace('.0','.')+', בשעה '+time}
+  function draw(){
+    var soon=days.filter(function(d){return d.hint}).map(function(d){return 'ביום '+d.day+' ('+d.date.slice(0,5).replace(/^0/,'').replace('.0','.')+')'}).join(' ו');
+    txt('soon',soon&&'למי שנוח כבר השבוע, יש שעות גם '+soon+'. כל שאר הימים פתוחים כרגיל.'); show('soon',!!soon);
+    var box=$('days'); box.textContent='';
+    days.forEach(function(d,k){
+      var s=document.createElement('div'); s.className='day'; s.appendChild(pen(ART[k%ART.length],'0 0 74 74'));
+      var h=document.createElement('h3'); h.textContent='יום '+d.day+' '; var dt=document.createElement('span'); dt.className='dt'; dt.textContent=d.date.slice(0,5).replace(/^0/,'').replace('.0','.'); h.appendChild(dt);
+      if(d.note){var n=document.createElement('span'); n.className='note'; n.textContent='שימו לב: ביום הזה יש '+d.note; h.appendChild(n)}
+      if(d.hint){var q=document.createElement('span'); q.className='note hint'; q.textContent=d.hint; h.insertBefore(q,h.querySelector('.note'))}
+      s.appendChild(h);
+      var g=document.createElement('div'); g.className='slots';
+      d.slots.forEach(function(x,i){
+        var b=document.createElement('button'); b.type='button'; b.className='slot'; b.disabled=!x.free;
+        b.textContent=x.time; var m=document.createElement('small'); m.textContent=x.free?'פנוי':'תפוס'; b.appendChild(m);
+        b.appendChild(pen(x.free?RINGS[(i+k)%3]:SCRIB[i%2],'0 0 100 60'));
+        b.setAttribute('aria-pressed', slot===x.id);
+        b.onclick=function(){slot=x.id; txt('formMsg'); txt('picked',when(d.day,d.date,x.time)); draw(); show('form',true); $('form').scrollIntoView({behavior:'smooth',block:'start'})};
+        g.appendChild(b);
+      });
+      s.appendChild(g); box.appendChild(s);
+    });
+  }
+  function home(){
+    slot=null; show('form',false); show('board',info.open&&(!mine||moving)); show('openMine',!mine); show('how',!mine||moving); if(mine)show('lookup',false);
+    txt('boardTitle',moving?'בחירת שעה חדשה':'בחירת שעה'); show('fields',!moving); txt('send',moving?'אישור ההחלפה':'שליחת ההרשמה'); draw();
+  }
+  function card(title){
+    show('done',true); txt('doneTitle',title); txt('doneWhen',when(mine.day,mine.date,mine.time)); txt('donePlace',mine.place);
+    txt('doneCode',mine.code); show('codeBox',true); show('moveBtn',!mine.past&&info.open); show('cancelBtn',!mine.past);
+    sure=false; txt('cancelBtn','ביטול ההרשמה'); txt('doneMsg'); moving=false; home(); $('done').focus(); $('done').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('send').onclick=function(){
+    txt('formMsg');
+    if(!slot){txt('formMsg','יש לבחור שעה בלוח.');return}
+    var bad=function(e){
+      txt('formMsg',e);
+      if(!isFree(slot)){slot=null;txt('picked','')} draw();
+    };
+    if(moving){call('moveMine',[mine.code,slot],function(x){mine=x.mine;card('השעה הוחלפה')},bad);return}
+    if(!rid)rid=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(n){return ('0'+n.toString(16)).slice(-2)}).join('');
+    call('register',[{rid:rid,slot:slot,student:$('student').value,parent:$('parent').value,phone:$('phone').value,topic:$('topic').value}],
+      function(x){rid='';mine=x.mine;card('נרשמתם, תודה!')},function(e){if(!/חיבור/.test(e))rid='';bad(e)});
+  };
+  $('find').onclick=function(){txt('findMsg');call('findMine',[$('code').value],function(x){mine=x.mine;card('ההרשמה שלכם')},function(e){txt('findMsg',e)})};
+  $('openMine').onclick=function(){show('lookup',true);$('lookup').scrollIntoView({behavior:'smooth',block:'start'});$('code').focus({preventScroll:true})};
+  $('moveBtn').onclick=function(){moving=true;home();$('board').scrollIntoView({behavior:'smooth'})};
+  $('cancelBtn').onclick=function(){
+    if(!sure){sure=true;txt('cancelBtn','כן, לבטל את ההרשמה');txt('doneMsg','לבטל? השעה תיפתח למשפחות אחרות.');return}
+    call('cancelMine',[mine.code],function(){
+      mine=null;moving=false;txt('doneTitle','ההרשמה בוטלה');txt('doneWhen');txt('donePlace','אפשר לבחור שעה אחרת בכל רגע.');
+      show('codeBox',false);show('moveBtn',false);show('cancelBtn',false);txt('doneMsg');home();
+    },function(e){txt('doneMsg',e)});
+  };
+  call('getBoard',[],function(x){info=x.info; ready=true; head(); show('load',false); home()},function(e){show('load',false);txt('topmsg',e)});
+  setInterval(refresh,25000);
+  document.addEventListener('visibilitychange',refresh);
+})();
+</script>
+</body>
+</html>
