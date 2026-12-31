@@ -34,7 +34,7 @@ h2{font-size:27px;margin:34px 0 4px}
 <script src="net.js?v=e884dc"></script>
 <script>
 (function(){
-var API='PENDING',$=function(i){return document.getElementById(i)},items=[],over={},queue=[],sending=false,bad=0,gen=0;
+var API='PENDING',$=function(i){return document.getElementById(i)},items=[],over={},queue=[],sending=false,bad=0,gen=0,last=0;
 var h=(location.hash.match(/k=([a-z0-9]+)/)||[])[1],K=h;
 try{if(h)localStorage.setItem('yb8t',h);else K=localStorage.getItem('yb8t')}catch(e){}
 var demoOn=location.hash==='#demo';if(demoOn)K='demo';
@@ -55,7 +55,7 @@ function draw(){
   var c=el('div','c'+(open?'':' done'));c.append(part(x,'a'),part(x,'b'));
   if(open){nq++;c.append(el('div','f',x.f>=0?FEEL[x.f][1]+' '+FEEL[x.f][0]:''));
    var o=el('button','big ok',a===-1||b===-1?'לאשר את מה שנשאר':'לאשר');o.type='button';
-   o.onclick=function(){if(v(x,'a')===0)mark(x.id,'a',1);if(v(x,'b')===0)mark(x.id,'b',1)};c.append(o);q.append(c)}
+   o.onclick=function(){if(Date.now()-last<600)return;last=Date.now();if(v(x,'a')===0)mark(x.id,'a',1);if(v(x,'b')===0)mark(x.id,'b',1)};c.append(o);q.append(c)}
   else{nd++;d.prepend(c)}});
  $('q').replaceChildren(q);$('d').replaceChildren(d);$('dh').hidden=!nd;$('none').hidden=!!nq||!items.length&&nd>0;
  $('none').lastChild.textContent=items.length?'הכול טופל. תשובה חדשה תופיע כאן':'כשתגיע תשובה, היא תופיע כאן';
