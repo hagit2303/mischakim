@@ -50,6 +50,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==und
 function part(x,p){var B=p==='b'?fixB(x.b):{l:'החלטתי',t:fixA(x.a)},s=v(x,p),r=el('div','p'+(s===-1?' off':'')),d=el('div');d.append(el('small','',B.l),B.t);
  var b=el('button','x',s===-1?'להחזיר':'להסתיר');b.type='button';b.onclick=function(){mark(x.id,p,s===-1?0:-1)};r.append(d,b);return r}
 function draw(){
+ sig='';
  var q=document.createDocumentFragment(),d=document.createDocumentFragment(),nq=0,nd=0,up=0;
  items.forEach(function(x){var a=v(x,'a'),b=v(x,'b'),open=!a||!b;if(a===1)up++;if(b===1)up++;
   var c=el('div','c'+(open?'':' done'));c.append(part(x,'a'),part(x,'b'));
@@ -70,7 +71,7 @@ function poll(){
   if(!j.ok){$('st').textContent=j.error==='key'?'הקישור הזה לא מתאים. צריך את קישור המורה המלא':'משהו השתבש';$('st').className='bad';return true}
   bad=0;
   if(g===gen&&!sending&&!queue.length)over={};
-  var sg=JSON.stringify(j.items)+JSON.stringify(over)+bad+sending;if(!pressing&&sg!==sig){sig=sg;items=j.items;draw()}
+  var sg=JSON.stringify(j.items)+JSON.stringify(over)+bad+sending;if(!pressing&&sg!==sig){items=j.items;draw();sig=sg}
  },function(){bad++;draw()}).then(function(stop){if(!stop)setTimeout(poll,bad?3000:2500)});
 }
 $('clr').onclick=function(){$('clrq').hidden=false;$('clr').hidden=true;$('clrq').scrollIntoView({block:'center'})};
