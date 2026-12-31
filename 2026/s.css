@@ -1,0 +1,18 @@
+@font-face{font-family:"Gveret Levin";src:url(f/GveretLevin-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:"Gveret Levin";src:url(f/GveretLevin-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(f/OpenSans-hebrew.woff2) format("woff2");font-weight:300 800;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:"Open Sans";src:url(f/OpenSans-latin.woff2) format("woff2");font-weight:300 800;unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111;font:400 18px/1.55 "Open Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,.gl{font-family:"Gveret Levin","Open Sans",cursive;font-weight:400;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px dashed #111;outline-offset:5px;border-radius:8px}
+.a{fill:#111;display:block}
+[hidden]{display:none!important}
+.big{font-family:"Gveret Levin",cursive;font-size:30px;line-height:1;background:#111;color:#fff;padding:17px 34px 15px;border-radius:26px 30px 24px 32px/30px 24px 32px 26px}
+.big:disabled{background:#c9c9c9}
+.big:active:not(:disabled){transform:translateY(2px)}
+.line{height:8px;border:0;margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6C70 2.6 120 5.8 190 4.2S330 3 400 4.9 530 3.2 599 4' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 8px no-repeat}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}

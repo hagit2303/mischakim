@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>אישור המשפטים</title><link rel="stylesheet" href="s.css">
+<style>
+main{max-width:640px;margin:0 auto;padding:0 18px 60px}
+header{position:sticky;top:0;background:#fff;padding:14px 0 10px;z-index:2}
+header h1{font-size:32px}
+#st{font-size:16px;color:#444;min-height:25px}
+#st.bad{color:#b00020;font-weight:700}
+.c{padding:16px 0 18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.6C70 2.6 120 5.8 190 4.2S330 3 400 4.9 530 3.2 599 4' fill='none' stroke='%23999' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% 6px no-repeat}
+.p{display:flex;align-items:center;gap:12px;padding:5px 0}
+.p div{flex:1;font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+.p small{display:block;font-size:14px;color:#666}
+.p.off div{text-decoration:line-through;color:#999}
+.x{flex:none;min-width:78px;min-height:48px;font-weight:700;font-size:16px;color:#b00020;text-decoration:underline;text-underline-offset:4px}
+.p.off .x{color:#111}
+.ok{width:100%;margin-top:8px;font-size:27px;padding:15px 20px 13px;background:#15703a}
+.f{font-size:15px;color:#555}
+.done{opacity:.95}.done .p{padding:2px 0}.done .p div{font-size:17px}
+h2{font-size:27px;margin:34px 0 4px}
+#none{padding:40px 0;font-size:20px;text-align:center}#none .a{height:120px;margin:0 auto 14px}
+#clr{margin-top:44px;font-size:17px;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+#clrq{padding-top:10px}#clrq .row{display:flex;gap:26px;align-items:center;margin-top:12px}#clrq .big{font-size:23px;background:#b00020}
+</style></head><body><main>
+<header><h1>אישור המשפטים</h1><div id="st" role="status">מתחברים...</div></header>
+<div id="none" hidden><svg class="a" viewBox="0 0 145 104" aria-hidden="true"><path fill-rule="evenodd" d="M12 97C8 96 8 96 8 51C8 8 8 11 12 9C14 8 130 7 134 9C138 10 138 7 138 52C138 94 138 95 135 96C134 97 16 97 12 97zM127 91C128 91 131 87 131 86C132 82 132 22 131 21C130 20 129 20 128 22C127 23 125 25 123 27C120 29 117 31 116 32C114 34 112 35 111 36C110 37 107 39 105 40C103 42 101 44 100 45C93 49 93 49 92 52C92 54 91 54 89 55C86 55 84 56 82 58C76 63 70 63 64 58C62 56 58 54 56 54C55 54 55 54 55 53C55 53 54 51 54 51C54 50 53 49 52 48C49 46 46 44 42 41C40 39 37 37 36 36C32 34 30 32 29 31C28 30 26 29 25 28C24 27 22 25 20 23C17 20 16 20 14 20C13 21 13 85 14 86C15 88 17 87 21 83C23 81 26 78 27 77C28 77 30 75 31 74C32 73 34 71 36 70C37 69 39 67 40 66C48 59 50 57 51 56C52 56 54 56 54 57C54 58 54 57 45 66C41 69 37 73 36 74C35 75 33 77 31 78C30 79 28 81 26 83C25 84 23 86 21 87C18 88 18 91 20 92C22 92 126 92 127 91zM121 84C119 82 117 80 116 79C115 78 111 75 108 72C106 70 101 65 98 63C93 58 92 56 94 56C95 56 97 58 104 64C106 66 109 68 110 69C111 70 114 72 116 74C118 76 121 79 122 79C125 82 128 85 128 86C128 89 126 88 121 84zM77 56C79 55 82 53 84 50C85 49 87 48 88 47C89 47 90 46 91 45C92 44 94 43 96 42C97 41 99 39 100 38C101 37 103 36 104 35C108 32 110 31 112 29C113 28 115 26 116 26C117 25 119 23 120 22C121 21 123 19 125 18C129 15 129 13 125 13C122 14 23 14 21 13C18 13 18 17 22 19C24 20 26 22 32 27C38 32 40 34 42 35C43 36 46 38 48 39C49 41 51 42 52 43C53 43 55 45 56 46C69 56 72 58 77 56z"/></svg><span>כשתגיע תשובה, היא תופיע כאן</span></div>
+<div id="q"></div>
+<h2 id="dh" hidden>כבר טופלו</h2><div id="d"></div>
+<button id="clr" type="button" hidden>לרוקן את כל התשובות</button>
+<div id="clrq" hidden><b>לרוקן הכול? כל התשובות יימחקו, גם מה שאושר.</b><div class="row"><button class="big" id="cy" type="button">כן, לרוקן</button><button id="cn" type="button" style="text-decoration:underline">לא</button></div></div>
+</main>
+<script src="net.js"></script>
+<script>
+(function(){
+var API='PENDING',$=function(i){return document.getElementById(i)},items=[],over={},queue=[],sending=false,bad=0,gen=0;
+var h=(location.hash.match(/k=([a-z0-9]+)/)||[])[1],K=h;
+try{if(h)localStorage.setItem('yb8t',h);else K=localStorage.getItem('yb8t')}catch(e){}
+if(!K){$('st').textContent='צריך להיכנס מהקישור המלא של המורה';$('st').className='bad';return}
+function v(x,p){var o=over[x.id+p];return o===undefined?(p==='a'?x.oa:x.ob):o}
+function mark(id,p,val){over[id+p]=val;queue=queue.filter(function(q){return!(q.id===id&&q.p===p)});queue.push({id:id,p:p,v:val});draw();flush()}
+function flush(){
+ if(sending||!queue.length)return;sending=true;var b=queue.splice(0,100);
+ net(API,{action:'set',k:K,items:b},{tries:3}).then(function(j){if(!j.ok)throw j;gen++;bad=0},function(){bad++;b.forEach(function(x){if(!queue.some(function(q){return q.id===x.id&&q.p===x.p}))queue.push(x)})})
+ .then(function(){sending=false;draw();if(queue.length)setTimeout(flush,bad?2500:0)});
+}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function part(x,p){var B=p==='b'?fixB(x.b):{l:'החלטתי',t:fixA(x.a)},s=v(x,p),r=el('div','p'+(s===-1?' off':'')),d=el('div');d.append(el('small','',B.l),B.t);
+ var b=el('button','x',s===-1?'להחזיר':'להסתיר');b.type='button';b.onclick=function(){mark(x.id,p,s===-1?0:-1)};r.append(d,b);return r}
+function draw(){
+ var q=document.createDocumentFragment(),d=document.createDocumentFragment(),nq=0,nd=0,up=0;
+ items.forEach(function(x){var a=v(x,'a'),b=v(x,'b'),open=!a||!b;if(a===1)up++;if(b===1)up++;
+  var c=el('div','c'+(open?'':' done'));c.append(part(x,'a'),part(x,'b'));
+  if(open){nq++;c.append(el('div','f',x.f>=0?FEEL[x.f][1]+' '+FEEL[x.f][0]:''));
+   var o=el('button','big ok',a===-1||b===-1?'לאשר את מה שנשאר':'לאשר');o.type='button';
+   o.onclick=function(){if(v(x,'a')===0)mark(x.id,'a',1);if(v(x,'b')===0)mark(x.id,'b',1)};c.append(o);q.append(c)}
+  else{nd++;d.prepend(c)}});
+ $('q').replaceChildren(q);$('d').replaceChildren(d);$('dh').hidden=!nd;$('none').hidden=!!nq||!items.length&&nd>0;
+ $('none').lastChild.textContent=items.length?'הכול טופל. תשובה חדשה תופיע כאן':'כשתגיע תשובה, היא תופיע כאן';
+ $('clr').hidden=!items.length||!$('clrq').hidden;
+ var s=$('st');s.className=bad?'bad':'';s.textContent=bad?'אין חיבור כרגע, ממשיכים לנסות. מה שסומן נשמר כאן':'הגיעו '+items.length+' · מחכים '+nq+' · על המסך '+up+' משפטים'+(queue.length||sending?' · שומרים...':'');
+}
+var pressing=false;['touchstart','mousedown'].forEach(function(e){document.addEventListener(e,function(){pressing=true},{passive:true})});['touchend','touchcancel','mouseup'].forEach(function(e){document.addEventListener(e,function(){setTimeout(function(){pressing=false},350)},{passive:true})});
+function poll(){
+ if(document.hidden)return setTimeout(poll,1500);
+ var g=gen;
+ net(API,{action:'list',k:K}).then(function(j){
+  if(!j.ok){$('st').textContent=j.error==='key'?'הקישור הזה לא מתאים. צריך את קישור המורה המלא':'משהו השתבש';$('st').className='bad';return true}
+  bad=0;
+  if(g===gen&&!sending&&!queue.length)over={};
+  if(!pressing){items=j.items;draw()}
+ },function(){bad++;draw()}).then(function(stop){if(!stop)setTimeout(poll,bad?3000:2500)});
+}
+$('clr').onclick=function(){$('clrq').hidden=false;$('clr').hidden=true;$('clrq').scrollIntoView({block:'center'})};
+$('cn').onclick=function(){$('clrq').hidden=true;draw()};
+$('cy').onclick=function(){$('cy').disabled=true;net(API,{action:'clear',k:K},{tries:3}).then(function(j){if(!j.ok)throw j;gen++;queue=[];over={};items=[];$('clrq').hidden=true;draw()}).catch(function(){bad++;draw()}).then(function(){$('cy').disabled=false})};
+poll();
+})();
+</script></body></html>
