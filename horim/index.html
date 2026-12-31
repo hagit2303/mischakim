@@ -25,7 +25,7 @@ main{max-width:600px;margin:0 auto;padding:4px 20px 60px}
 h2{font-size:2rem;margin:26px 0 6px}
 .day{margin-top:34px;display:grid;grid-template-columns:74px 1fr;column-gap:14px}
 .day svg{width:74px;height:74px}
-.day .hint{font-weight:600}#soon{margin:6px 0 0}
+.day .hint{font-weight:600}
 .day h3{font-size:1.75rem;align-self:center}
 .day .note{display:block;font:400 .93rem/1.4 "Open Sans",Arial,sans-serif;margin-top:4px}
 .dt{font:600 1.35rem "Open Sans",Arial,sans-serif}
@@ -97,15 +97,11 @@ footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sa
       <li>ממלאים שם וטלפון</li>
       <li>מצלמים את הקוד שמופיע בסוף</li>
     </ol>
-    <p>רבע שעה שמורה רק לכם.</p>
-    <p>צריך לשנות? עם הקוד אפשר להחליף שעה או לבטל.</p>
-    <p>הפרטים שלכם מגיעים רק אליי.</p>
     <p class="place" id="place"></p>
   </section>
 
   <section id="board" hidden>
     <h2 id="boardTitle">בחירת שעה</h2>
-    <p id="soon" hidden></p>
     <div id="days"></div>
   </section>
 
@@ -186,8 +182,6 @@ footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sa
   function lock(v){['send','find','moveBtn','cancelBtn'].forEach(function(i){$(i).disabled=v})}
   function when(d,date,time){return 'יום '+d+', '+date.slice(0,5).replace(/^0/,'').replace('.0','.')+', בשעה '+time}
   function draw(){
-    var soon=days.filter(function(d){return d.hint}).map(function(d){return 'ביום '+d.day+' ('+d.date.slice(0,5).replace(/^0/,'').replace('.0','.')+')'}).join(' ו');
-    txt('soon',soon&&'למי שנוח כבר השבוע, יש שעות גם '+soon+'. כל שאר הימים פתוחים כרגיל.'); show('soon',!!soon);
     var box=$('days'); box.textContent='';
     days.forEach(function(d,k){
       var s=document.createElement('div'); s.className='day'; s.appendChild(pen(ART[k%ART.length],'0 0 74 74'));
