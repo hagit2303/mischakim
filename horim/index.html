@@ -31,7 +31,12 @@ h2{font-size:2rem;margin:26px 0 6px}
 .dt{font:600 1.35rem "Open Sans",Arial,sans-serif}
 .slots{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;margin-top:6px}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-#done:focus{outline:none}
+#ask{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(226,238,245,.86)}
+#askBox{position:relative;isolation:isolate;width:min(100%,400px);max-height:100%;overflow:auto;padding:34px 28px 26px;text-align:center}
+#askBox svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);z-index:-1;fill:var(--paper)}
+#askText{font-size:1.4rem;font-weight:600;line-height:1.45;margin:0 0 14px}
+#askBox .go,#askBox .alt{margin-left:auto;margin-right:auto}#askBox .alt{margin-top:12px}
+#done:focus,#askText:focus{outline:none}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px dashed var(--ink);outline-offset:3px}
 .slot{position:relative;min-height:58px;padding:4px 0;font-size:1.18rem;font-weight:600;line-height:1.2}
 .slot small{display:block;font-weight:400;font-size:.8rem}
@@ -110,6 +115,7 @@ footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sa
 
   <section id="board" hidden>
     <h2 id="boardTitle">בחירת שעה</h2>
+    <p class="msg" id="boardMsg" role="alert" hidden></p>
     <div id="days"></div>
   </section>
 
@@ -127,6 +133,11 @@ footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sa
   </section>
 </main>
 <footer id="sign"></footer>
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="askText" hidden><div id="askBox">
+  <p id="askText" tabindex="-1"></p>
+  <button type="button" class="go" id="askYes">כן, לרשום</button>
+  <button type="button" class="alt" id="askNo">לא, לחזור לבחירה</button>
+</div></div>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)}, days=[], info={}, slot=null, mine=null, moving=false, sure=false, busy=false, ready=false, rid='';
@@ -169,6 +180,7 @@ footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sa
       if(busy||!x||!x.success)return;
       var was=JSON.stringify([days,info]); days=x.days; info=x.info; if(JSON.stringify([days,info])===was)return;
       head();
+      if(slot&&!isFree(slot)&&!$('ask').hidden){closeAsk();taken('השעה שבחרתם נתפסה ממש עכשיו. אפשר לבחור שעה אחרת, מה שכתבתם נשמר.')}
       if(slot&&!isFree(slot)){slot=null;txt('picked','');txt('formMsg','השעה שבחרתם נתפסה בינתיים. אפשר לבחור שעה אחרת, מה שכתבתם נשמר.')}
       show('board',info.open&&(!mine||moving)); draw();
     },function(){});
@@ -194,14 +206,14 @@ footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sa
         b.textContent=x.time; var m=document.createElement('small'); m.textContent=x.free?'פנוי':'תפוס'; b.appendChild(m);
         b.appendChild(pen(x.free?RINGS[(i+k)%3]:SCRIB[i%2],'0 0 100 60'));
         b.setAttribute('aria-pressed', slot===x.id);
-        b.onclick=function(){slot=x.id; txt('formMsg'); txt('picked',when(d.day,d.date,x.time)); draw(); show('form',true); $('form').scrollIntoView({behavior:'smooth',block:'start'})};
+        b.onclick=function(){slot=x.id; txt('formMsg'); show('boardMsg',false); txt('picked',when(d.day,d.date,x.time)); draw(); show('form',true); $('form').scrollIntoView({behavior:'smooth',block:'start'})};
         g.appendChild(b);
       });
       s.appendChild(g); box.appendChild(s);
     });
   }
   function home(){
-    slot=null; show('form',false); show('board',info.open&&(!mine||moving)); show('openMine',!mine); show('how',!mine||moving); if(mine)show('lookup',false);
+    slot=null; show('boardMsg',false); show('form',false); show('board',info.open&&(!mine||moving)); show('openMine',!mine); show('how',!mine||moving); if(mine)show('lookup',false);
     txt('boardTitle',moving?'בחירת שעה חדשה':'בחירת שעה'); show('fields',!moving); txt('send',moving?'אישור ההחלפה':'שליחת ההרשמה'); draw();
   }
   function card(title){
@@ -209,13 +221,31 @@ footer{text-align:center;padding:0 16px 44px;font-family:"Gveret Levin","Open Sa
     txt('doneCode',mine.code); show('codeBox',true); show('moveBtn',!mine.past&&info.open); show('cancelBtn',!mine.past);
     sure=false; txt('cancelBtn','ביטול ההרשמה'); txt('doneMsg'); moving=false; home(); $('done').focus(); $('done').scrollIntoView({behavior:'smooth',block:'start'});
   }
+  function taken(t){ // השעה נתפסה: חוזרים ללוח, מה שכתוב בטופס נשאר
+    slot=null; txt('picked',''); txt('formMsg'); txt('boardMsg',t); show('boardMsg',true); draw(); $('board').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function closeAsk(){show('ask',false);document.body.style.overflow=''}
+  $('askBox').appendChild(pen('M4 5C22 2 74 4 96 3 98 18 97 42 97 56 76 58 26 56 3 57 2 42 4 20 3 4','0 0 100 60'));
   $('send').onclick=function(){
     txt('formMsg');
+    if(busy)return;
     if(!slot){txt('formMsg','יש לבחור שעה בלוח.');return}
-    var bad=function(e){
-      txt('formMsg',e);
-      if(!isFree(slot)){slot=null;txt('picked','')} draw();
-    };
+    if(!moving){
+      var no=$('student').value.trim().length<2?'חסר שם התלמיד או התלמידה.':$('parent').value.trim().length<2?'חסר שם ההורה.':$('phone').value.replace(/\D/g,'').length<9?'מספר הטלפון לא מלא.':'';
+      if(no){txt('formMsg',no);return}
+    }
+    var d=days.filter(function(d){return d.slots.some(function(x){return x.id===slot})})[0], t=slot.split(' ')[1].replace(/^0/,'');
+    txt('askText',(moving?'עוברים ליום ':'נרשמים ליום ')+d.day+' '+d.date.slice(0,5).replace(/^0/,'').replace('.0','.')+' בשעה '+t+'. זה נכון?');
+    txt('askYes',moving?'כן, להחליף':'כן, לרשום'); show('ask',true); document.body.style.overflow='hidden'; $('askText').focus();
+  };
+  $('askNo').onclick=function(){
+    closeAsk(); var p=document.querySelector('.slot[aria-pressed=true]'); (p||$('board')).scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('ask').hidden)$('askNo').click()});
+  $('askYes').onclick=function(){
+    closeAsk(); if(busy||!slot)return;
+    txt('formMsg',moving?'רגע, מחליפים...':'רגע, רושמים...');
+    var bad=function(e){if(slot&&!isFree(slot))taken(e);else{txt('formMsg',e);draw()}};
     if(moving){call('moveMine',[mine.code,slot],function(x){mine=x.mine;card('השעה הוחלפה')},bad);return}
     if(!rid)rid=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(n){return ('0'+n.toString(16)).slice(-2)}).join('');
     call('register',[{rid:rid,slot:slot,student:$('student').value,parent:$('parent').value,phone:$('phone').value,topic:$('topic').value}],
