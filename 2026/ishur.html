@@ -37,6 +37,7 @@ h2{font-size:27px;margin:34px 0 4px}
 var API='PENDING',$=function(i){return document.getElementById(i)},items=[],over={},queue=[],sending=false,bad=0,gen=0;
 var h=(location.hash.match(/k=([a-z0-9]+)/)||[])[1],K=h;
 try{if(h)localStorage.setItem('yb8t',h);else K=localStorage.getItem('yb8t')}catch(e){}
+var demoOn=location.hash==='#demo';if(demoOn)K='demo';
 if(!K){$('st').textContent='צריך להיכנס מהקישור המלא של המורה';$('st').className='bad';return}
 function v(x,p){var o=over[x.id+p];return o===undefined?(p==='a'?x.oa:x.ob):o}
 function mark(id,p,val){over[id+p]=val;queue=queue.filter(function(q){return!(q.id===id&&q.p===p)});queue.push({id:id,p:p,v:val});draw();flush()}

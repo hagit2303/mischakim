@@ -52,8 +52,9 @@ main{height:100vh;padding:calc(3*var(--u)) calc(5*var(--u));display:flex;flex-di
 var API='PENDING',$=function(i){return document.getElementById(i)},data={n:0,a:[],b:[],f:[]},M=makeMixer(),bad=0,run=false,started=false;
 var h=(location.hash.match(/k=([a-z0-9]+)/)||[])[1],K=h;
 try{if(h){localStorage.setItem('yb8s',h);history.replaceState(null,'',location.pathname)}else K=localStorage.getItem('yb8s')}catch(e){}
+var demoOn=location.hash==='#demo';if(demoOn)K='demo';
 if(!K){$('st').textContent='צריך להיכנס מהקישור המלא של המסך';$('st').className='bad';return}
-try{var o=JSON.parse(sessionStorage.getItem('yb8d'));if(o&&o.a)data=o}catch(e){}
+if(!demoOn)try{var o=JSON.parse(sessionStorage.getItem('yb8d'));if(o&&o.a)data=o}catch(e){}
 var E=['🎸','🍕','⏰','🛌','🐈','📚','🏃','☕'],R=[].slice.call(document.querySelectorAll('.r'));
 R.forEach(function(r,k){var s=r.querySelector('.st');s.replaceChildren.apply(s,E.concat(E.slice(0,1)).map(function(_,i){var d=document.createElement('div');d.textContent=E[(i+k*3)%8];return d}))});
 function ui(){
@@ -79,7 +80,7 @@ $('qb').onclick=function(){if(run)return;var s=$('home').hidden;$('home').hidden
 document.addEventListener('keydown',function(e){if(e.repeat)return;if([' ','Enter','PageDown','ArrowLeft','ArrowRight'].indexOf(e.key)>=0&&e.target.tagName!=='BUTTON'){e.preventDefault();mix()}});
 function poll(){net(API,{action:'screen',k:K}).then(function(j){
   if(!j.ok){$('st').textContent='הקישור הזה לא מתאים. צריך את קישור המסך המלא';$('st').className='bad';return true}
-  bad=0;data=j;try{sessionStorage.setItem('yb8d',JSON.stringify(j))}catch(e){}ui()},function(){bad++;ui()}).then(function(s){if(!s)setTimeout(poll,4000)})}
+  bad=0;data=j;if(!demoOn)try{sessionStorage.setItem('yb8d',JSON.stringify(j))}catch(e){}ui()},function(){bad++;ui()}).then(function(s){if(!s)setTimeout(poll,4000)})}
 ui();poll();
 })();
 </script></body></html>
