@@ -60,7 +60,7 @@ function send(){
  busy=true;document.body.classList.add('busy');$('again').hidden=true;$('bk3').hidden=true;
  [].forEach.call($('faces').children,function(b,i){b.classList.toggle('on',i===feel)});
  $('msg').textContent='שולחים...';
- net(API,{action:'send',rid:rid,a:val('a'),b:val('b'),f:feel},{tries:7,wait:25000,onretry:function(){$('msg').textContent='החיבור איטי, מנסים שוב. לא לסגור את הדף'}})
+ net(API,{action:'send',rid:rid,a:val('a'),b:val('b'),f:feel},{tries:7,wait:40000,onretry:function(){$('msg').textContent='החיבור איטי, מנסים שוב. לא לסגור את הדף'}})
  .then(function(j){
   if(!j.ok)throw j;P('yb8sent',j.r||'1');show(4)
  }).catch(function(e){$('msg').textContent=e&&e.error==='full'?'כבר אין מקום לעוד תשובות':'זה עוד לא נשלח. מה שנכתב נשאר כאן';$('again').hidden=false;$('bk3').hidden=false})
